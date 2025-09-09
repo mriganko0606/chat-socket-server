@@ -49,6 +49,9 @@ io.on('connection', (socket) => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'User-Agent': 'SocketIO-Server/1.0',
+          'Accept': 'application/json',
+          'Origin': corsOrigin,
         },
         body: JSON.stringify({
           sender: data.sender,
@@ -67,7 +70,13 @@ io.on('connection', (socket) => {
         io.to(data.chatId).emit('new-message', messageData.message);
         console.log(`Message sent to chat ${data.chatId}:`, data.content);
       } else {
-        console.error('Failed to save message:', response.status, response.statusText);
+        const errorText = await response.text();
+        console.error('Failed to save message:', {
+          status: response.status,
+          statusText: response.statusText,
+          headers: Object.fromEntries(response.headers.entries()),
+          body: errorText
+        });
         socket.emit('message-error', { error: 'Failed to save message' });
       }
     } catch (error) {
