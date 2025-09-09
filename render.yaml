@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: chat-socket-server
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: NEXTJS_APP_URL
+        value: https://your-nextjs-app.onrender.com
+      - key: CORS_ORIGIN
+        value: https://your-nextjs-app.onrender.com
